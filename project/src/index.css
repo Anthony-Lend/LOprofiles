@@ -1,0 +1,3708 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility - Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200vw) skewX(-12deg);
+  }
+}
+
+.animate-shine {
+  animation: shine 6s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes float-down {
+  0% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(calc(100vh + 10px));
+  }
+}
+
+@keyframes expandLine {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 120px;
+  }
+}
+
+/* Seasonal Animation Keyframes */
+@keyframes fall-spring {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(calc(100vh + 600px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall-summer {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) scale(1);
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(calc(100vh + 600px)) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Winter Scene Styles */
+.winter-scene {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 100px);
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  border: none;
+  outline: none;
+  background: linear-gradient(180deg, 
+    #0B1426 0%,      /* Deep midnight blue top */
+    #1A2B4C 20%,     /* Dark blue */
+    #2E4A6B 40%,     /* Medium blue */
+    #4A6B8A 60%,     /* Lighter blue */
+    #87CEEB 80%,     /* Sky blue */
+    #FFFFFF 100%     /* White ground */
+  );
+}
+
+/* Snowy Mountain Landscape */
+.winter-mountains {
+  position: absolute;
+  top: 33%;
+  left: 0;
+  width: 100%;
+  height: 67%;
+  z-index: 1;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 0;
+}
+
+.mountain-1 {
+  left: -10%;
+  width: 40%;
+  height: 70%;
+  background: linear-gradient(135deg, #F8F8FF 0%, #E6E6FA 50%, #D3D3D3 100%);
+  clip-path: polygon(0 100%, 30% 20%, 60% 100%);
+  z-index: 1;
+}
+
+.mountain-2 {
+  left: 20%;
+  width: 35%;
+  height: 60%;
+  background: linear-gradient(135deg, #FFFAFA 0%, #F0F8FF 50%, #E0E6FF 100%);
+  clip-path: polygon(0 100%, 45% 30%, 80% 100%);
+  z-index: 2;
+}
+
+.mountain-3 {
+  left: 45%;
+  width: 30%;
+  height: 75%;
+  background: linear-gradient(135deg, #F5F5F5 0%, #E8E8E8 50%, #DCDCDC 100%);
+  clip-path: polygon(0 100%, 35% 15%, 70% 100%);
+  z-index: 1;
+}
+
+.mountain-4 {
+  left: 70%;
+  width: 40%;
+  height: 55%;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 50%, #E5E5E5 100%);
+  clip-path: polygon(0 100%, 40% 35%, 85% 100%);
+  z-index: 2;
+}
+
+.winter-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F8FF 50%, #F0F0F0 100%);
+  z-index: 3;
+}
+
+/* Aurora Borealis Effect */
+.aurora-borealis {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.aurora-stream {
+  position: absolute;
+  height: 100%;
+  filter: blur(3px);
+  opacity: 0.8;
+  animation: aurora-dance 20s ease-in-out infinite;
+}
+
+.aurora-stream-1 {
+  left: 5%;
+  width: 20%;
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, 
+    transparent 0%, 
+    rgba(0,255,127,0.4) 15%, 
+    rgba(0,255,127,0.7) 40%, 
+    rgba(64,224,208,0.5) 70%, 
+    transparent 100%
+  );
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.aurora-stream-2 {
+  left: 20%;
+  width: 25%;
+  background: radial-gradient(ellipse 60% 100% at 40% 0%, 
+    transparent 0%, 
+    rgba(64,224,208,0.3) 20%, 
+    rgba(0,255,127,0.8) 45%, 
+    rgba(127,255,0,0.6) 65%, 
+    rgba(64,224,208,0.3) 85%, 
+    transparent 100%
+  );
+  animation-delay: 5s;
+  animation-duration: 22s;
+}
+
+.aurora-stream-3 {
+  left: 40%;
+  width: 30%;
+  background: radial-gradient(ellipse 70% 100% at 60% 0%, 
+    transparent 0%, 
+    rgba(127,255,0,0.4) 10%, 
+    rgba(64,224,208,0.9) 35%, 
+    rgba(0,255,127,0.7) 60%, 
+    rgba(147,112,219,0.4) 80%, 
+    transparent 100%
+  );
+  animation-delay: 2s;
+  animation-duration: 18s;
+}
+
+.aurora-stream-4 {
+  left: 65%;
+  width: 25%;
+  background: radial-gradient(ellipse 55% 100% at 30% 0%, 
+    transparent 0%, 
+    rgba(147,112,219,0.3) 25%, 
+    rgba(64,224,208,0.8) 50%, 
+    rgba(0,255,127,0.5) 75%, 
+    transparent 100%
+  );
+  animation-delay: 8s;
+  animation-duration: 20s;
+}
+
+.aurora-stream-5 {
+  left: 80%;
+  width: 20%;
+  background: radial-gradient(ellipse 45% 100% at 70% 0%, 
+    transparent 0%, 
+    rgba(0,255,127,0.3) 30%, 
+    rgba(127,255,0,0.6) 55%, 
+    rgba(64,224,208,0.4) 80%, 
+    transparent 100%
+  );
+  animation-delay: 12s;
+  animation-duration: 24s;
+}
+
+@keyframes aurora-dance {
+  0% {
+    transform: translateX(-5%) scaleX(0.8) skewX(-1deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateX(2%) scaleX(1.1) skewX(2deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(-2%) scaleX(0.9) skewX(-0.5deg);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translateX(3%) scaleX(1.2) skewX(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-5%) scaleX(0.8) skewX(-1deg);
+    opacity: 0.5;
+  }
+}
+
+
+/* Falling Snow */
+.winter-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #FFFFFF 0%, #F8F8FF 70%, rgba(255,255,255,0.8) 100%);
+  border-radius: 50%;
+  user-select: none;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.4);
+  opacity: 0.9;
+}
+
+.snowflake:nth-child(odd) {
+  animation-name: snowfall-left;
+}
+
+.snowflake:nth-child(even) {
+  animation-name: snowfall-right;
+}
+
+.snowflake:nth-child(3n) {
+  width: 3px;
+  height: 3px;
+  opacity: 0.7;
+}
+
+.snowflake:nth-child(5n) {
+  width: 5px;
+  height: 5px;
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 255, 255, 0.5);
+}
+
+.snowflake:nth-child(7n) {
+  width: 2px;
+  height: 2px;
+  opacity: 0.6;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfall-left {
+  0% {
+    transform: translateY(-100vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(-50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfall-right {
+  0% {
+    transform: translateY(-100vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Snowman Building Animation - Right Side, Fixed Positioning */
+.winter-snowman {
+  position: absolute;
+  bottom: 3%;
+  left: 45%;
+  transform: translateX(-50%) scale(1.2);
+  z-index: 4;
+}
+
+.winter-snowman-twin {
+  position: absolute;
+  bottom: 2%;
+  left: 54.5%;
+  transform: translateX(-50%) scale(0.8);
+  z-index: 4;
+}
+
+.snowman-base {
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle at 25% 25%, 
+    #FFFFFF 0%, 
+    #FEFEFE 20%,
+    #F8F8FF 40%, 
+    #F0F8FF 60%,
+    #E6E6FA 80%, 
+    #D3D3D3 100%
+  );
+  border-radius: 50%;
+  position: relative;
+  transform: scale(1);
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.15),
+    inset -10px -10px 20px rgba(0, 0, 0, 0.05),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.9);
+}
+
+.snowman-middle {
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle at 25% 25%, 
+    #FFFFFF 0%, 
+    #FEFEFE 20%,
+    #F8F8FF 40%, 
+    #F0F8FF 60%,
+    #E6E6FA 80%, 
+    #D3D3D3 100%
+  );
+  border-radius: 50%;
+  position: absolute;
+  bottom: 120px;
+  left: 22px;
+  transform: scale(1);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.12),
+    inset -8px -8px 16px rgba(0, 0, 0, 0.05),
+    inset 8px 8px 16px rgba(255, 255, 255, 0.9);
+}
+
+.snowman-head {
+  width: 85px;
+  height: 85px;
+  background: radial-gradient(circle at 25% 25%, 
+    #FFFFFF 0%, 
+    #FEFEFE 20%,
+    #F8F8FF 40%, 
+    #F0F8FF 60%,
+    #E6E6FA 80%, 
+    #D3D3D3 100%
+  );
+  border-radius: 50%;
+  position: absolute;
+  bottom: 200px;
+  left: 34px;
+  transform: scale(1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.1),
+    inset -6px -6px 12px rgba(0, 0, 0, 0.05),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Snowman Details - Fixed for Right Side */
+.snowman-eyes {
+  position: absolute;
+  bottom: 240px;
+  left: 55%;
+  transform: translateX(-50%);
+  opacity: 1;
+  width: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.snowman-eye {
+  width: 8px;
+  height: 8px;
+  background: #000000;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.snowman-eye:first-child {
+  position: relative;
+}
+
+.snowman-eye:last-child {
+  position: relative;
+}
+
+.snowman-nose {
+  position: absolute;
+  bottom: 220px;
+  left: 55%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 25px solid #FF8C00;
+  border-right: 0px solid transparent;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  opacity: 1;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+}
+
+
+.snowman-buttons {
+  position: absolute;
+  bottom: 120px;
+  left: 55%;
+  transform: translateX(-50%);
+  opacity: 1;
+}
+
+.snowman-button {
+  width: 8px;
+  height: 8px;
+  background: #000000;
+  border-radius: 50%;
+  margin: 15px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.snowman-hat {
+  position: absolute;
+  bottom: 270px;
+  left: 51.5%;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 45px;
+  background: linear-gradient(180deg, #2C2C2C 0%, #1C1C1C 100%);
+  border-radius: 6px 6px 0 0;
+  opacity: 1;
+  box-shadow: 
+    0 6px 15px rgba(0, 0, 0, 0.4),
+    inset 2px 0 4px rgba(255, 255, 255, 0.1);
+}
+
+.snowman-hat::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: -12px;
+  width: 69px;
+  height: 12px;
+  background: linear-gradient(180deg, #2C2C2C 0%, #1C1C1C 100%);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+
+@keyframes snowman-build-base {
+  0% { 
+    transform: scale(0.1) translateY(50px) translateX(-100px) rotate(360deg);
+    opacity: 0.3;
+  }
+  20% {
+    transform: scale(0.3) translateY(30px) translateX(-50px) rotate(180deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(0.7) translateY(10px) translateX(-20px) rotate(90deg);
+    opacity: 0.8;
+  }
+  80% {
+    transform: scale(0.95) translateY(2px) translateX(-5px) rotate(20deg);
+    opacity: 0.95;
+  }
+  100% { 
+    transform: scale(1) translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes snowman-build-middle {
+  0% { 
+    transform: scale(0.1) translateY(80px) translateX(-120px) rotate(270deg);
+    opacity: 0.3;
+  }
+  15% {
+    transform: scale(0.2) translateY(60px) translateX(-80px) rotate(200deg);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(0.5) translateY(40px) translateX(-40px) rotate(120deg);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(0.8) translateY(15px) translateX(-15px) rotate(40deg);
+    opacity: 0.9;
+  }
+  100% { 
+    transform: scale(1) translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes snowman-build-head {
+  0% { 
+    transform: scale(0.1) translateY(100px) translateX(-150px) rotate(450deg);
+    opacity: 0.2;
+  }
+  25% {
+    transform: scale(0.3) translateY(70px) translateX(-90px) rotate(270deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(0.6) translateY(35px) translateX(-45px) rotate(135deg);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(0.85) translateY(10px) translateX(-15px) rotate(45deg);
+    opacity: 0.9;
+  }
+  100% { 
+    transform: scale(1) translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes snowman-add-details {
+  0% { 
+    opacity: 0; 
+    transform: scale(0) translateY(-10px) rotate(180deg);
+  }
+  30% {
+    opacity: 0.5;
+    transform: scale(0.7) translateY(-5px) rotate(90deg);
+  }
+  70% {
+    opacity: 0.8;
+    transform: scale(1.1) translateY(2px) rotate(20deg);
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+/* Mountain and Sleds - Left Side, Larger Scale */
+.winter-mountain {
+  position: absolute;
+  left: 0%;
+  bottom: 0;
+  width: 500px;
+  height: 700px;
+  z-index: 3;
+  transform: scale(1.4);
+}
+
+.mountain-shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    #F0F8FF 0%,
+    #E6E6FA 15%, 
+    #D3D3D3 35%, 
+    #C0C0C0 55%,
+    #A9A9A9 75%,
+    #808080 95%,
+    #696969 100%
+  );
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: relative;
+  box-shadow: 
+    -30px 0 60px rgba(0, 0, 0, 0.15),
+    inset 20px 0 40px rgba(255, 255, 255, 0.1),
+    inset -20px 0 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Mountain ridges for more detail */
+.mountain-shape::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(125deg, 
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    transparent 25%,
+    rgba(0, 0, 0, 0.1) 45%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.1) 70%,
+    transparent 75%
+  );
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.mountain-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(135deg, 
+    #FFFFFF 0%, 
+    #F0F8FF 50%, 
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  clip-path: polygon(50% 0%, 20% 60%, 80% 60%);
+}
+
+/* Sled Track */
+.sled-track {
+  position: absolute;
+  top: 15%;
+  right: 25%;
+  width: 2px;
+  height: 70%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transform-origin: top center;
+}
+
+/* Sleds */
+.winter-sled {
+  position: absolute;
+  width: 20px;
+  height: 12px;
+  animation: sled-ride 6s ease-in-out infinite;
+}
+
+.sled-body {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 4px;
+  position: relative;
+}
+
+.sled-runners {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #2C2C2C;
+  border-radius: 1px;
+}
+
+.sled-riders {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #FF6B6B;
+  border-radius: 50%;
+}
+
+.winter-sled:nth-child(1) {
+  top: 8%;
+  left: 17%;
+  animation-delay: 1s;
+  animation-duration: 8s;
+}
+
+.winter-sled:nth-child(2) {
+  top: 10%;
+  left: 18%;
+  animation-delay: 4s;
+  animation-duration: 8.5s;
+}
+
+.winter-sled:nth-child(3) {
+  top: 6%;
+  left: 16%;
+  animation-delay: 7s;
+  animation-duration: 9s;
+}
+
+@keyframes sled-ride {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(-10deg) scale(0.8) scaleX(1);
+    opacity: 0;
+  }
+  5% {
+    transform: translateY(20px) translateX(5px) rotate(-5deg) scale(0.85) scaleX(1);
+    opacity: 0.6;
+  }
+  10% {
+    transform: translateY(40px) translateX(10px) rotate(0deg) scale(0.9) scaleX(1);
+    opacity: 1;
+  }
+  15% {
+    transform: translateY(70px) translateX(25px) rotate(8deg) scale(0.95) scaleX(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(100px) translateX(15px) rotate(15deg) scale(1) scaleX(-1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(130px) translateX(-5px) rotate(20deg) scale(1.05) scaleX(-1);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(160px) translateX(20px) rotate(25deg) scale(1.1) scaleX(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(190px) translateX(5px) rotate(30deg) scale(1.05) scaleX(-1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(220px) translateX(30px) rotate(35deg) scale(1.15) scaleX(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(250px) translateX(10px) rotate(40deg) scale(1.1) scaleX(-1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(280px) translateX(35px) rotate(45deg) scale(1.2) scaleX(1);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(310px) translateX(15px) rotate(50deg) scale(1.15) scaleX(-1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(340px) translateX(40px) rotate(55deg) scale(1.25) scaleX(1);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(370px) translateX(20px) rotate(60deg) scale(1.2) scaleX(-1);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(400px) translateX(45px) rotate(65deg) scale(1.3) scaleX(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(430px) translateX(25px) rotate(70deg) scale(1.25) scaleX(-1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(460px) translateX(50px) rotate(75deg) scale(1.35) scaleX(1);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(490px) translateX(30px) rotate(80deg) scale(1.3) scaleX(-1);
+    opacity: 0.9;
+  }
+  90% {
+    transform: translateY(520px) translateX(55px) rotate(85deg) scale(1.4) scaleX(1);
+    opacity: 0.7;
+  }
+  95% {
+    transform: translateY(550px) translateX(35px) rotate(90deg) scale(1.35) scaleX(-1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(580px) translateX(60px) rotate(95deg) scale(1.45) scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Winter Trees - Much Larger Like Fall Trees */
+.winter-trees {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.winter-tree {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.winter-tree-trunk {
+  width: 55px;
+  height: 320px;
+  background: linear-gradient(to right, 
+    #3e2723 0%, 
+    #5d4037 25%,
+    #8B4513 50%,
+    #5d4037 75%,
+    #3e2723 100%
+  );
+  border-radius: 28px 28px 8px 8px;
+  position: relative;
+  z-index: 4;
+  order: 2;
+  box-shadow: 
+    -3px 0 10px rgba(0, 0, 0, 0.3),
+    inset -3px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.winter-tree-branches {
+  width: 280px;
+  height: 350px;
+  background: none;
+  position: relative;
+  z-index: 3;
+  order: 1;
+  margin-bottom: -80px;
+  animation: gentle-winter-sway 10s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Create bare winter branches using pseudo elements */
+.winter-tree-branches::before,
+.winter-tree-branches::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(135deg, #4A4A4A 0%, #2C2C2C 100%);
+  border-radius: 2px;
+}
+
+.winter-tree-branches::before {
+  width: 120px;
+  height: 8px;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-25deg);
+  box-shadow: 
+    0 60px 0 0 #4A4A4A,
+    40px 30px 0 -20px #4A4A4A,
+    -40px 30px 0 -20px #4A4A4A,
+    60px 90px 0 -25px #4A4A4A,
+    -60px 90px 0 -25px #4A4A4A;
+}
+
+.winter-tree-branches::after {
+  width: 100px;
+  height: 6px;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%) rotate(25deg);
+  box-shadow: 
+    0 40px 0 0 #4A4A4A,
+    30px 20px 0 -15px #4A4A4A,
+    -30px 20px 0 -15px #4A4A4A;
+}
+
+.winter-tree-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(180deg, 
+    #FFFFFF 0%, 
+    #F8F8FF 30%,
+    rgba(255, 255, 255, 0.9) 60%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  clip-path: polygon(50% 0%, 12% 40%, 88% 40%);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes gentle-winter-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+/* Winter Tree Positioning - Like Fall Trees */
+.winter-tree:nth-child(1) {
+  left: 8%;
+  transform: scale(1.1);
+}
+
+.winter-tree:nth-child(2) {
+  left: 45%;
+  transform: translateX(-50%) scale(1.3);
+}
+
+.winter-tree:nth-child(3) {
+  right: 8%;
+  transform: scale(0.95);
+}
+
+.winter-tree:nth-child(4) {
+  left: 25%;
+  transform: scale(0.8);
+}
+
+.winter-tree:nth-child(5) {
+  right: 25%;
+  transform: scale(1.0);
+}
+
+
+/* Winter Wind Effect */
+.winter-wind {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.wind-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: wind-blow 4s linear infinite;
+}
+
+@keyframes wind-blow {
+  0% {
+    transform: translateX(-50px) translateY(100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(150px) translateY(-50px);
+    opacity: 0;
+  }
+}
+
+/* Winter Ground Elements */
+.winter-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.9) 0%,
+    #FFFAFA 50%,
+    #F8F8FF 100%
+  );
+  z-index: 1;
+}
+
+/* Snow-covered Bushes */
+.winter-bushes {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  z-index: 2;
+}
+
+.winter-bush {
+  position: absolute;
+  bottom: 0;
+  width: 80px;
+  height: 60px;
+  background: radial-gradient(ellipse 100% 100% at center, 
+    #FFFFFF 0%,
+    #F0F8FF 30%,
+    #E6E6FA 60%,
+    #D3D3D3 100%
+  );
+  border-radius: 50% 50% 45% 55%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.winter-bush:nth-child(1) {
+  left: 35%;
+  transform: scale(0.8);
+  animation: gentle-bush-sway 8s ease-in-out infinite;
+}
+
+.winter-bush:nth-child(2) {
+  left: 55%;
+  transform: scale(1.2);
+  animation: gentle-bush-sway 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.winter-bush:nth-child(3) {
+  right: 35%;
+  transform: scale(0.9);
+  animation: gentle-bush-sway 9s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.winter-bush:nth-child(4) {
+  left: 65%;
+  transform: scale(0.7);
+  animation: gentle-bush-sway 6s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes gentle-bush-sway {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.05); }
+}
+
+/* Winter Animals - Move away from snowman */
+.winter-animals {
+  position: absolute;
+  bottom: 18%;
+  left: 35%;
+  z-index: 5;
+}
+
+.winter-rabbit {
+  position: absolute;
+  width: 25px;
+  height: 30px;
+  background: radial-gradient(circle at 30% 30%, 
+    #FFFFFF 0%,
+    #F8F8FF 50%,
+    #E6E6FA 100%
+  );
+  border-radius: 50% 50% 40% 60%;
+  animation: rabbit-hop 4s ease-in-out infinite;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.winter-rabbit::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 3px;
+  width: 8px;
+  height: 12px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.winter-rabbit::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 3px;
+  width: 6px;
+  height: 10px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+@keyframes rabbit-hop {
+  0%, 80%, 100% { 
+    transform: translateY(0) scale(1); 
+  }
+  40% { 
+    transform: translateY(-12px) scale(1.1); 
+  }
+}
+
+
+/* Fall Scene Styles */
+.fall-scene {
+  position: absolute;
+  top: -100px;  /* Extend beyond hero section top */
+  left: 0;
+  width: 100%;
+  height: calc(100% + 100px);  /* Extend height to compensate */
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  border: none;
+  outline: none;
+  background: linear-gradient(180deg, 
+    #8B8B8B 0%,     /* Grey sky top */
+    #A9A9A9 30%,    /* Lighter grey */
+    #C0C0C0 60%,    /* Even lighter grey */
+    #228B22 80%,    /* Dark green ground start */
+    #006400 100%    /* Dark green ground bottom */
+  );
+}
+
+/* White clouds in grey sky */
+.fall-clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  z-index: 1;
+}
+
+.fall-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  opacity: 0.9;
+  animation: cloud-drift 20s linear infinite;
+}
+
+.fall-cloud::before,
+.fall-cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+}
+
+.fall-cloud::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 10px;
+}
+
+.fall-cloud::after {
+  width: 60px;
+  height: 60px;
+  top: -35px;
+  right: 10px;
+}
+
+.fall-cloud:nth-child(1) {
+  width: 100px;
+  height: 40px;
+  top: 15%;
+  left: -10%;
+  animation-duration: 25s;
+}
+
+.fall-cloud:nth-child(2) {
+  width: 80px;
+  height: 35px;
+  top: 25%;
+  left: -15%;
+  animation-duration: 30s;
+  animation-delay: -10s;
+}
+
+.fall-cloud:nth-child(3) {
+  width: 120px;
+  height: 45px;
+  top: 35%;
+  left: -20%;
+  animation-duration: 35s;
+  animation-delay: -20s;
+}
+
+@keyframes cloud-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 200px)); }
+}
+
+/* Fall Trees - Simplified */
+.fall-trees {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.fall-tree {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Tree Trunk */
+.tree-trunk {
+  width: 60px;
+  height: 350px;
+  background: linear-gradient(to right, 
+    #3e2723 0%, 
+    #5d4037 25%,
+    #8B4513 50%,
+    #5d4037 75%,
+    #3e2723 100%
+  );
+  border-radius: 30px 30px 8px 8px;
+  position: relative;
+  z-index: 4;
+  box-shadow: 
+    -2px 0 8px rgba(0, 0, 0, 0.3),
+    inset -2px 0 6px rgba(0, 0, 0, 0.2);
+  order: 2;
+}
+
+/* Tree Foliage - Triangular/conical shape overlaying trunk */
+.tree-foliage {
+  width: 480px;
+  height: 520px;
+  border-radius: 60% 60% 50% 50% / 20% 20% 80% 80%;
+  position: relative;
+  z-index: 4;
+  animation: gentle-sway 8s ease-in-out infinite;
+  transform-origin: center bottom;
+  order: 1;
+  margin-bottom: -120px;
+  clip-path: polygon(50% 0%, 5% 100%, 95% 100%);
+}
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* Fall foliage colors - Simplified */
+.tree-left .tree-foliage {
+  background: radial-gradient(ellipse 100% 100% at center, 
+    #FF8C00 0%,
+    #FFD700 30%, 
+    #FF6347 60%,
+    #CD5C5C 100%
+  );
+}
+
+.tree-right .tree-foliage {
+  background: radial-gradient(ellipse 100% 100% at center, 
+    #FFD700 0%,
+    #FFA500 30%, 
+    #FF8C00 60%,
+    #A0522D 100%
+  );
+}
+
+.tree-middle .tree-foliage {
+  background: radial-gradient(ellipse 100% 100% at center, 
+    #FF6347 0%, 
+    #FF8C00 30%, 
+    #FFD700 60%,
+    #8B4513 100%
+  );
+  width: 380px;
+  height: 420px;
+  margin-bottom: -100px;
+  clip-path: polygon(50% 0%, 6% 100%, 94% 100%);
+}
+
+.tree-middle .tree-trunk {
+  width: 45px;
+  height: 250px;
+}
+
+.tree-left .tree-foliage {
+  width: 520px;
+  height: 580px;
+  margin-bottom: -140px;
+  clip-path: polygon(50% 0%, 3% 100%, 97% 100%);
+}
+
+.tree-left .tree-trunk {
+  width: 70px;
+  height: 400px;
+}
+
+.tree-right .tree-foliage {
+  width: 440px;
+  height: 480px;
+  margin-bottom: -110px;
+  clip-path: polygon(50% 0%, 8% 100%, 92% 100%);
+}
+
+.tree-right .tree-trunk {
+  width: 55px;
+  height: 320px;
+}
+
+/* Simplified trees without complex details */
+
+/* Tree positioning */
+.tree-left {
+  left: 15%;
+  animation-delay: 0s;
+  bottom: 0;
+}
+
+.tree-right {
+  right: 15%;
+  animation-delay: 2s;
+  bottom: 0;
+}
+
+.tree-middle {
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 1s;
+  bottom: 0;
+}
+
+/* Falling Leaves */
+.falling-leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+}
+
+.fall-leaf {
+  position: absolute;
+  animation: leaf-fall linear infinite;
+}
+
+/* Position leaves to fall from tree locations */
+.fall-leaf:nth-child(1), .fall-leaf:nth-child(4), .fall-leaf:nth-child(7) {
+  left: 15%; /* From left tree */
+  top: 20%;
+}
+
+.fall-leaf:nth-child(2), .fall-leaf:nth-child(5), .fall-leaf:nth-child(8) {
+  right: 15%; /* From right tree */
+  top: 25%;
+}
+
+.fall-leaf:nth-child(3), .fall-leaf:nth-child(6), .fall-leaf:nth-child(9) {
+  left: 50%; /* From middle tree */
+  transform: translateX(-50%);
+  top: 35%;
+}
+
+.leaf-shape {
+  width: 25px;
+  height: 30px;
+  background: linear-gradient(135deg, 
+    #FFD700 0%, 
+    #FF8C00 30%, 
+    #FF6347 60%, 
+    #CD5C5C 100%
+  );
+  border-radius: 0 100% 0 100%;
+  transform-origin: bottom center;
+  animation: leaf-spin 3s linear infinite;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 2px rgba(255, 215, 0, 0.3);
+  position: relative;
+}
+
+.leaf-shape::before {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 70%;
+  background: linear-gradient(to bottom, #8B4513, transparent);
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100vh + 50px)) translateX(30px);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pumpkins */
+.fall-pumpkins {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  z-index: 3;
+}
+
+.pumpkin {
+  position: absolute;
+  bottom: 20px;
+  animation: pumpkin-bounce 4s ease-in-out infinite;
+}
+
+.pumpkin-body {
+  width: 80px;
+  height: 70px;
+  background: radial-gradient(ellipse at 50% 40%, 
+    #FFA500 0%, 
+    #FF8C00 40%, 
+    #FF6347 80%,
+    #D2691E 100%
+  );
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    inset 0 -10px 20px rgba(139, 69, 19, 0.3),
+    inset 0 10px 20px rgba(255, 165, 0, 0.3);
+}
+
+.pumpkin-body::before,
+.pumpkin-body::after {
+  content: '';
+  position: absolute;
+  width: 70px;
+  height: 65px;
+  background: inherit;
+  border-radius: 50%;
+  top: 3px;
+}
+
+.pumpkin-body::before {
+  left: -20px;
+}
+
+.pumpkin-body::after {
+  right: -20px;
+}
+
+.pumpkin-stem {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 25px;
+  background: linear-gradient(to top, #654321, #8B4513);
+  border-radius: 3px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.pumpkin-stem::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 8px;
+  background: #4a3c28;
+  border-radius: 50%;
+}
+
+.pumpkin-1 {
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.pumpkin-2 {
+  left: 35%;
+  transform: scale(0.8);
+  animation-delay: 1s;
+}
+
+.pumpkin-3 {
+  right: 8%;
+  animation-delay: 2s;
+  transform: scale(1.1);
+}
+
+@keyframes pumpkin-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+/* Scarecrow */
+.scarecrow {
+  position: absolute;
+  bottom: 30px;
+  left: 40%;
+  z-index: 4;
+  animation: scarecrow-sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.scarecrow-head {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 50% 40%, #F5DEB3, #DEB887);
+  border-radius: 50%;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 -5px 10px rgba(139, 69, 19, 0.2);
+}
+
+.scarecrow-head::before,
+.scarecrow-head::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #000;
+  border-radius: 50%;
+  top: 12px;
+}
+
+.scarecrow-head::before {
+  left: 10px;
+}
+
+.scarecrow-head::after {
+  right: 10px;
+}
+
+.scarecrow-hat {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 20px;
+  background: linear-gradient(to bottom, #8B4513, #654321);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 
+    0 -4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(139, 69, 19, 0.5);
+}
+
+.scarecrow-hat::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: -10px;
+  right: -10px;
+  height: 10px;
+  background: #4a3c28;
+  border-radius: 50%;
+}
+
+.scarecrow-body {
+  margin-top: 10px;
+}
+
+.scarecrow-shirt {
+  width: 55px;
+  height: 70px;
+  background: linear-gradient(to bottom, 
+    #8B4513 0%, 
+    #A0522D 50%, 
+    #D2691E 100%
+  );
+  margin: 0 auto;
+  position: relative;
+  border-radius: 15px 15px 0 0;
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    inset 0 -10px 20px rgba(139, 69, 19, 0.3);
+}
+
+.scarecrow-shirt::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 10px,
+    rgba(0, 0, 0, 0.1) 10px,
+    rgba(0, 0, 0, 0.1) 12px
+  );
+  border-radius: inherit;
+}
+
+.scarecrow-arms {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 7px;
+  background: linear-gradient(to right, #8B4513, #A0522D, #8B4513);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+.scarecrow-arms::before,
+.scarecrow-arms::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 25px;
+  background: #F5DEB3;
+  top: -10px;
+}
+
+.scarecrow-arms::before {
+  left: -3px;
+  transform: rotate(-20deg);
+}
+
+.scarecrow-arms::after {
+  right: -3px;
+  transform: rotate(20deg);
+}
+
+.scarecrow-pole {
+  width: 7px;
+  height: 110px;
+  background: linear-gradient(to bottom, #654321, #4a3c28);
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+}
+
+@keyframes scarecrow-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(3deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* Fall Ground */
+.fall-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to top, 
+    #654321 0%, 
+    #8B4513 30%, 
+    #A0522D 60%, 
+    #D2691E 90%,
+    #DEB887 100%
+  );
+  z-index: 1;
+  position: relative;
+}
+
+.fall-ground::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.2) 0%, transparent 30%),
+    radial-gradient(circle at 60% 60%, rgba(255, 215, 0, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 80% 90%, rgba(205, 92, 92, 0.2) 0%, transparent 35%);
+}
+
+@keyframes fall-winter {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.35;
+  }
+  25% {
+    transform: translateY(25vh) translateX(-10px) rotate(90deg) scale(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(50vh) translateX(10px) rotate(180deg) scale(1.1);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translateY(75vh) translateX(-5px) rotate(270deg) scale(0.8);
+    opacity: 0.35;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(calc(100vh + 600px)) translateX(0px) rotate(360deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-fall-spring {
+  animation: fall-spring 6s linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  filter: brightness(0) invert(1);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 255, 255, 0.4) !important;
+}
+
+.animate-fall-summer {
+  animation: fall-summer 8s linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  filter: brightness(0) invert(1);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 255, 255, 0.4) !important;
+}
+
+.animate-fall-autumn {
+  animation: fall-autumn 5s linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  filter: brightness(0) invert(1);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 255, 255, 0.4) !important;
+}
+
+.animate-fall-winter {
+  animation: fall-winter 10s linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  filter: brightness(0) invert(1);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Snowman Building Animation */
+@keyframes snowman-build {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+  90% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-10px);
+  }
+}
+
+@keyframes snowman-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes snowman-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(-15deg);
+  }
+}
+
+.snowman-container {
+  position: absolute;
+  bottom: 20px;
+  right: 50px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.snowman-build {
+  animation: snowman-build 12s ease-in-out infinite;
+}
+
+.snowman-body {
+  animation: snowman-bounce 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.snowman-arm {
+  animation: snowman-wave 3s ease-in-out infinite;
+  animation-delay: 2s;
+  transform-origin: bottom center;
+}
+
+/* Isolated Seasonal Animation Container */
+.seasonal-animation-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Hero section border fix */
+section[class*="bg-gradient-to-br"][class*="from-emerald-900"] {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Nav border fix */
+nav[class*="border-b"] {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Remove any orange/amber borders */
+* {
+  border-color: inherit;
+}
+
+*[class*="border"][class*="amber"],
+*[class*="border"][class*="orange"] {
+  border-color: #e2e8f0 !important;
+}
+
+/* Ensure no orange line at hero/nav boundary */
+nav + section {
+  border-top: none !important;
+  margin-top: 0 !important;
+}
+
+/* Enhanced hero/nav boundary fix */
+nav.sticky {
+  box-shadow: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  z-index: 100 !important;
+}
+
+/* Prevent shine animation from creating artifacts at boundary */
+section[class*="from-emerald-900"] {
+  z-index: 10 !important;
+  position: relative;
+}
+
+section[class*="from-emerald-900"] .animate-shine {
+  top: 20px !important;
+  clip-path: inset(20px 0 0 0);
+}
+
+/* Force remove any amber/orange artifacts at boundary */
+nav + section::before,
+nav + section::after,
+section[class*="hero"]::before,
+section[class*="hero"]::after {
+  border-top: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Additional fixes for fall season orange line */
+nav {
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+nav::after,
+nav::before {
+  display: none !important;
+}
+
+.fall-scene {
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+
+.fall-scene::before,
+.fall-scene::after {
+  display: none !important;
+}
+
+/* Ensure navigation logo doesn't bleed any orange */
+nav .bg-gradient-to-br {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+}
+
+/* Force hero section to start cleanly without any orange artifacts */
+section[class*="bg-gradient-to-br"][class*="emerald"] {
+  border-top: none !important;
+  box-shadow: none !important;
+  margin-top: 0 !important;
+  position: relative !important;
+}
+
+section[class*="bg-gradient-to-br"][class*="emerald"]::before,
+section[class*="bg-gradient-to-br"][class*="emerald"]::after {
+  display: none !important;
+}
+
+/* Override any amber/orange elements that might show through */
+.fall-scene * {
+  border-color: transparent !important;
+}
+
+/* Specific fix for fall background transitions */
+body[data-season="fall"] nav {
+  border-bottom: none !important;
+  background: rgba(139, 139, 139, 0.95) !important;  /* Match fall sky color */
+  backdrop-filter: blur(8px) !important;
+}
+
+body[data-season="fall"] nav + section {
+  border-top: none !important;
+  margin-top: 0 !important;
+}
+
+/* Make fall season navigation blend with fall background */
+.fall-season-nav {
+  background: linear-gradient(180deg, 
+    rgba(139, 139, 139, 0.98) 0%,     /* Match fall sky */
+    rgba(139, 139, 139, 0.95) 50%,
+    rgba(139, 139, 139, 0.85) 100%
+  ) !important;
+  border-bottom: none !important;
+}
+
+/* Make winter season navigation blend with winter background */
+.winter-season-nav {
+  background: linear-gradient(180deg, 
+    rgba(176, 196, 222, 0.98) 0%,     /* Match winter sky */
+    rgba(176, 196, 222, 0.95) 50%,
+    rgba(176, 196, 222, 0.85) 100%
+  ) !important;
+  border-bottom: none !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Make summer season navigation transparent and borderless */
+.summer-season-nav {
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Winter Season Hero Text Styling - ONLY FOR WINTER using specific class */
+.winter-text-style h1,
+.winter-text-style h2,
+.winter-text-style h3 {
+  color: #000000 !important;
+  text-shadow: 
+    0 2px 4px rgba(255, 255, 255, 0.8),
+    0 4px 8px rgba(255, 255, 255, 0.6),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+  font-weight: 800 !important;
+}
+
+.winter-text-style p {
+  color: #000000 !important;
+  text-shadow: 
+    0 1px 3px rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(255, 255, 255, 0.5);
+  font-weight: 600 !important;
+}
+
+.winter-text-style .text-white {
+  color: #000000 !important;
+  text-shadow: 
+    0 2px 4px rgba(255, 255, 255, 0.8),
+    0 4px 8px rgba(255, 255, 255, 0.6);
+}
+
+.winter-text-style .text-emerald-100 {
+  color: #000000 !important;
+  text-shadow: 
+    0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* Winter season gradient text */
+.winter-text-style .bg-gradient-to-r.from-emerald-300.to-amber-300.bg-clip-text {
+  background: linear-gradient(135deg, #000000 0%, #333333 50%, #000000 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.6);
+}
+
+/* Winter buttons */
+.winter-text-style .bg-gradient-to-r.from-emerald-600 {
+  background: linear-gradient(135deg, #333333 0%, #000000 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* Remove any bleed through from decorative elements */
+div[class*="amber"][class*="absolute"] {
+  clip-path: inset(20px 0 0 0);
+}
+
+.seasonal-animation-container > * {
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Summer hero content - Simple and clean */
+.hero-content.summer-active {
+  /* Keep it simple - just enhanced readability */
+}
+
+.hero-content.summer-active .text-white {
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5), 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure other text elements are readable too */
+.hero-content.summer-active .text-slate-200 {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content.summer-active .text-emerald-100 {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content.summer-active .bg-white {
+  background: rgba(255, 255, 255, 0.98) !important;
+  /* Removed backdrop-filter for cleaner appearance */
+}
+
+/* Enhanced Glassmorphism Cards */
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Enhanced card hover effects */
+.group:hover .blur-xl {
+  filter: blur(24px);
+}
+
+/* Snowman parts staggered animation delays */
+.snowman-part-1 { animation-delay: 0.5s; }
+.snowman-part-2 { animation-delay: 1s; }
+.snowman-part-3 { animation-delay: 1.5s; }
+.snowman-part-4 { animation-delay: 2s; }
+.snowman-part-5 { animation-delay: 2.5s; }
+.snowman-part-6 { animation-delay: 3s; }
+
+/* Smooth transform for better performance */
+.hover\:scale-\[1\.02\]:hover {
+  transform: scale(1.02);
+}
+
+/* Expandable cards animation */
+.group:hover .group-hover\:max-h-24 {
+  max-height: 6rem;
+}
+
+.group:hover .group-hover\:rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* Enhanced Snowman Building Animations */
+@keyframes snowman-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(20px);
+    filter: blur(4px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) translateY(-5px);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+    filter: blur(0px);
+  }
+}
+
+@keyframes snowman-build-sequence {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.2) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-snowman-build {
+  animation: snowman-build-sequence 15s ease-in-out infinite;
+}
+
+.animate-snowman-base {
+  animation: snowman-appear 1.5s ease-out forwards;
+}
+
+.animate-snowman-middle {
+  animation: snowman-appear 1.5s ease-out forwards;
+}
+
+.animate-snowman-head {
+  animation: snowman-appear 1.5s ease-out forwards;
+}
+
+.animate-snowman-eyes {
+  animation: snowman-appear 0.8s ease-out forwards;
+}
+
+.animate-snowman-nose {
+  animation: snowman-appear 0.8s ease-out forwards;
+}
+
+.animate-snowman-hat {
+  animation: snowman-appear 1.2s ease-out forwards;
+}
+
+.animate-snowman-arms {
+  animation: snowman-appear 1s ease-out forwards;
+}
+
+/* Spring Cherry Blossom & Flower Field Scene */
+@keyframes wind-sway {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateX(2px) rotate(0.8deg) scale(1.01);
+  }
+  30% {
+    transform: translateX(-1px) rotate(-0.4deg) scale(1.02);
+  }
+  45% {
+    transform: translateX(3px) rotate(1.2deg) scale(1.01);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-0.6deg) scale(1.02);
+  }
+  75% {
+    transform: translateX(4px) rotate(1.5deg) scale(1.01);
+  }
+  90% {
+    transform: translateX(1px) rotate(0.3deg) scale(1.01);
+  }
+}
+
+@keyframes bird-fly-across {
+  0% {
+    left: -50px;
+    top: 8%;
+    transform: scaleX(-1);
+  }
+  12% {
+    left: 12%;
+    top: 5%;
+    transform: scaleX(-1);
+  }
+  25% {
+    left: 25%;
+    top: 10%;
+    transform: scaleX(-1);
+  }
+  37% {
+    left: 37%;
+    top: 3%;
+    transform: scaleX(-1);
+  }
+  50% {
+    left: calc(100% + 50px);
+    top: 12%;
+    transform: scaleX(-1);
+  }
+  62% {
+    left: 87%;
+    top: 6%;
+    transform: scaleX(1);
+  }
+  75% {
+    left: 75%;
+    top: 9%;
+    transform: scaleX(1);
+  }
+  87% {
+    left: 62%;
+    top: 2%;
+    transform: scaleX(1);
+  }
+  100% {
+    left: -50px;
+    top: 8%;
+    transform: scaleX(1);
+  }
+}
+
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-100px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(25vh) translateX(30px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(-20px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(75vh) translateX(40px) rotate(270deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(-10px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flower-bloom-dramatic {
+  0% {
+    transform: scale(0) rotate(-180deg) translateY(25px);
+    opacity: 0;
+    filter: brightness(0.2) saturate(0) blur(3px);
+  }
+  10% {
+    transform: scale(0.15) rotate(-135deg) translateY(20px);
+    opacity: 0.3;
+    filter: brightness(0.4) saturate(0.2) blur(2px);
+  }
+  25% {
+    transform: scale(0.4) rotate(-90deg) translateY(15px);
+    opacity: 0.6;
+    filter: brightness(0.6) saturate(0.5) blur(1px);
+  }
+  40% {
+    transform: scale(0.7) rotate(-30deg) translateY(8px);
+    opacity: 0.8;
+    filter: brightness(0.8) saturate(0.8) blur(0.5px);
+  }
+  55% {
+    transform: scale(0.95) rotate(10deg) translateY(2px);
+    opacity: 0.95;
+    filter: brightness(1.1) saturate(1.1) blur(0px);
+  }
+  70% {
+    transform: scale(1.15) rotate(-5deg) translateY(-1px);
+    opacity: 1;
+    filter: brightness(1.3) saturate(1.4) blur(0px);
+  }
+  85% {
+    transform: scale(1.08) rotate(3deg) translateY(0px);
+    opacity: 1;
+    filter: brightness(1.2) saturate(1.3) blur(0px);
+  }
+  95% {
+    transform: scale(1.03) rotate(-1deg) translateY(0px);
+    opacity: 1;
+    filter: brightness(1.1) saturate(1.2) blur(0px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translateY(0px);
+    opacity: 1;
+    filter: brightness(1) saturate(1) blur(0px);
+  }
+}
+
+@keyframes flower-burst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 182, 193, 0);
+  }
+  20% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+  }
+  40% {
+    transform: scale(1.15);
+    box-shadow: 0 0 40px rgba(255, 182, 193, 0.8);
+  }
+  60% {
+    transform: scale(1.2);
+    box-shadow: 0 0 60px rgba(255, 182, 193, 1);
+  }
+  80% {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 182, 193, 0.3);
+  }
+}
+
+@keyframes flower-sway {
+  0%, 100% {
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+  }
+  12% {
+    transform: translateX(1px) translateY(-0.5px) rotate(0.5deg) scale(1.005);
+  }
+  25% {
+    transform: translateX(3px) translateY(-1px) rotate(1.2deg) scale(1.01);
+  }
+  37% {
+    transform: translateX(2px) translateY(-1.5px) rotate(0.8deg) scale(1.015);
+  }
+  50% {
+    transform: translateX(-2px) translateY(-2px) rotate(-1.5deg) scale(1.02);
+  }
+  62% {
+    transform: translateX(-4px) translateY(-1.5px) rotate(-2deg) scale(1.015);
+  }
+  75% {
+    transform: translateX(4px) translateY(-1px) rotate(2deg) scale(1.01);
+  }
+  87% {
+    transform: translateX(-1px) translateY(-0.5px) rotate(-0.8deg) scale(1.005);
+  }
+}
+
+@keyframes petal-3d-fall {
+  0% {
+    transform: translate3d(0, -100px, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(40px, 25vh, 10px) rotateX(90deg) rotateY(45deg) rotateZ(90deg);
+  }
+  50% {
+    transform: translate3d(-30px, 50vh, -5px) rotateX(180deg) rotateY(90deg) rotateZ(180deg);
+  }
+  75% {
+    transform: translate3d(50px, 75vh, 15px) rotateX(270deg) rotateY(180deg) rotateZ(270deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-20px, 100vh, 0) rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes grass-wave {
+  0%, 100% {
+    transform: skewX(0deg);
+  }
+  25% {
+    transform: skewX(2deg);
+  }
+  50% {
+    transform: skewX(-1deg);
+  }
+  75% {
+    transform: skewX(1.5deg);
+  }
+}
+
+.spring-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.spring-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, 
+    #87CEEB 0%, 
+    #98D8E8 40%, 
+    #B8E6F2 70%, 
+    #D6F0FF 100%
+  );
+  z-index: 1;
+}
+
+/* Flying Bird Emoji */
+.spring-bird {
+  position: absolute;
+  top: 8%;
+  left: -50px;
+  font-size: 2rem;
+  z-index: 4;
+  animation: bird-fly-across 20s linear infinite;
+}
+
+/* Modern Cherry Trees */
+.modern-cherry-tree {
+  position: absolute;
+  bottom: 15%;
+  z-index: 4;
+  transform-origin: bottom center;
+  animation: tree-gentle-sway 8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+.tree-left {
+  left: 8%;
+  width: 300px;
+  height: 400px;
+}
+
+.tree-right {
+  right: 8%;
+  width: 280px;
+  height: 380px;
+  animation-delay: 2s;
+}
+
+@keyframes tree-gentle-sway {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(1deg) scale(1.01);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(-1deg) scale(1.01);
+  }
+}
+
+/* SVG Tree Structure */
+.tree-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trunk-path {
+  fill: none;
+  stroke: url(#trunkGradient);
+  stroke-width: 12;
+  stroke-linecap: round;
+  filter: drop-shadow(2px 0 4px rgba(0, 0, 0, 0.3));
+  animation: trunk-grow 2s ease-out forwards;
+}
+
+.branch-path {
+  fill: none;
+  stroke: url(#branchGradient);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(1px 0 2px rgba(0, 0, 0, 0.2));
+  animation: branch-grow 1.5s ease-out forwards;
+}
+
+.sub-branch-path {
+  fill: none;
+  stroke: url(#subBranchGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: branch-grow 1s ease-out forwards;
+}
+
+@keyframes trunk-grow {
+  0% {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    opacity: 0;
+  }
+  100% {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes branch-grow {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Branch Animation Delays */
+.branch-1 { animation-delay: 2s; }
+.branch-2 { animation-delay: 2.3s; }
+.branch-3 { animation-delay: 2.6s; }
+.branch-4 { animation-delay: 2.9s; }
+
+.sub-1 { animation-delay: 3.2s; }
+.sub-2 { animation-delay: 3.3s; }
+.sub-3 { animation-delay: 3.5s; }
+.sub-4 { animation-delay: 3.6s; }
+.sub-5 { animation-delay: 3.8s; }
+.sub-6 { animation-delay: 3.9s; }
+.sub-7 { animation-delay: 4.1s; }
+.sub-8 { animation-delay: 4.2s; }
+
+/* Modern Blossom Clusters */
+.blossom-cluster {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(255, 240, 245, 0.95) 0%,
+    rgba(255, 182, 193, 0.85) 30%,
+    rgba(255, 105, 180, 0.6) 70%,
+    transparent 90%
+  );
+  transform: scale(0);
+  transform-origin: center;
+  animation: modern-bloom 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+             cluster-pulse 3s ease-in-out infinite 2s,
+             cluster-float 6s ease-in-out infinite 2s;
+  box-shadow: 
+    0 0 20px rgba(255, 182, 193, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(1px);
+}
+
+@keyframes modern-bloom {
+  0% { 
+    transform: scale(0) rotate(-180deg); 
+    opacity: 0;
+    filter: hue-rotate(0deg);
+  }
+  50% { 
+    transform: scale(1.2) rotate(-90deg); 
+    opacity: 0.8;
+    filter: hue-rotate(20deg);
+  }
+  100% { 
+    transform: scale(1) rotate(0deg); 
+    opacity: 1;
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes cluster-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+  }
+  50% { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+  }
+}
+
+@keyframes cluster-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-3px) rotate(1deg); }
+  66% { transform: translateY(-1px) rotate(-1deg); }
+}
+
+/* Cluster Positioning */
+.tree-left .cluster-1 { top: 80px; left: 180px; animation-delay: 4.5s; }
+.tree-left .cluster-2 { top: 120px; left: 200px; animation-delay: 4.8s; }
+.tree-left .cluster-3 { top: 60px; left: 40px; animation-delay: 5.1s; }
+.tree-left .cluster-4 { top: 160px; left: 220px; animation-delay: 5.4s; }
+.tree-left .cluster-5 { top: 100px; left: 60px; animation-delay: 5.7s; }
+.tree-left .cluster-6 { top: 140px; left: 160px; animation-delay: 6s; }
+.tree-left .cluster-7 { top: 90px; left: 120px; animation-delay: 6.3s; }
+.tree-left .cluster-8 { top: 180px; left: 80px; animation-delay: 6.6s; }
+
+.tree-right .cluster-1 { top: 80px; right: 180px; animation-delay: 4.7s; }
+.tree-right .cluster-2 { top: 120px; right: 200px; animation-delay: 5s; }
+.tree-right .cluster-3 { top: 60px; right: 40px; animation-delay: 5.3s; }
+.tree-right .cluster-4 { top: 160px; right: 220px; animation-delay: 5.6s; }
+.tree-right .cluster-5 { top: 100px; right: 60px; animation-delay: 5.9s; }
+.tree-right .cluster-6 { top: 140px; right: 160px; animation-delay: 6.2s; }
+.tree-right .cluster-7 { top: 90px; right: 120px; animation-delay: 6.5s; }
+.tree-right .cluster-8 { top: 180px; right: 80px; animation-delay: 6.8s; }
+
+/* Simple 6-Petal Flower */
+.hero-corner-flower {
+  position: absolute;
+  bottom: -5%;
+  right: -2%;
+  width: 150px;
+  height: 150px;
+  z-index: 6;
+  transform-origin: center;
+}
+
+.simple-flower {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: flower-bloom 3s ease-in-out forwards;
+}
+
+@keyframes flower-bloom {
+  0% {
+    transform: scale(0.2) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(-90deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.simple-petal {
+  position: absolute;
+  width: 50px;
+  height: 80px;
+  background: linear-gradient(145deg, #ec4899, #f97316);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  top: 35px;
+  left: 50px;
+  animation: petal-bloom 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.petal-1 { transform: rotate(0deg) translateY(-40px); animation-delay: 0.2s; }
+.petal-2 { transform: rotate(60deg) translateY(-40px); animation-delay: 0.4s; }
+.petal-3 { transform: rotate(120deg) translateY(-40px); animation-delay: 0.6s; }
+.petal-4 { transform: rotate(180deg) translateY(-40px); animation-delay: 0.8s; }
+.petal-5 { transform: rotate(240deg) translateY(-40px); animation-delay: 1.0s; }
+.petal-6 { transform: rotate(300deg) translateY(-40px); animation-delay: 1.2s; }
+
+@keyframes petal-bloom {
+  0% {
+    transform: scale(0) rotate(-90deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(-45deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.simple-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #fbbf24, #f59e0b);
+  border-radius: 50%;
+  z-index: 10;
+  animation: center-bloom 0.6s ease-out forwards 1.5s;
+  opacity: 0;
+}
+
+@keyframes center-bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.flower-field {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 3;
+}
+
+.flower-row {
+  position: absolute;
+  width: 100%;
+  height: 60px;
+}
+
+.flower {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  perspective: 100px;
+  animation: wind-sway 4s ease-in-out infinite;
+}
+
+.flower-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 35px;
+  background: linear-gradient(to top, 
+    #1a4d1a 0%, 
+    #2d6b2d 30%, 
+    #4a8c4a 70%, 
+    #5fa65f 100%
+  );
+  border-radius: 2px;
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.2);
+  animation: flower-sway 5s ease-in-out infinite;
+}
+
+.flower-petals {
+  animation: flower-bloom-dramatic 4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+             flower-burst 2s ease-out 4s forwards,
+             flower-sway 6s ease-in-out infinite 6s;
+  transform-origin: center;
+}
+
+.flower-tulip .flower-petals {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 12px 28px 12px;
+  border-color: transparent transparent #FF69B4 transparent;
+  filter: drop-shadow(0 2px 4px rgba(255, 105, 180, 0.4));
+  border-radius: 0 0 50% 50% / 0 0 80% 80%;
+  background: linear-gradient(180deg,
+    #FF1493 0%,
+    #FF69B4 30%,
+    #FFB6C1 70%,
+    #FFC0CB 100%
+  );
+}
+
+.flower-tulip .flower-petals::before,
+.flower-tulip .flower-petals::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 26px;
+  bottom: 0;
+  background: inherit;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.flower-tulip .flower-petals::before {
+  left: -8px;
+  transform: rotate(-15deg);
+  background: linear-gradient(135deg, #FF1493, #FFB6C1);
+  animation: flower-bloom-dramatic 4.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation-delay: 0.3s;
+}
+
+.flower-tulip .flower-petals::after {
+  right: -8px;
+  transform: rotate(15deg);
+  background: linear-gradient(-135deg, #FF1493, #FFB6C1);
+  animation: flower-bloom-dramatic 4.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation-delay: 0.6s;
+}
+
+.flower-daisy .flower-petals {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 35px;
+  height: 35px;
+}
+
+.flower-daisy .flower-petals::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 0deg,
+    white 0deg 30deg,
+    transparent 30deg 60deg,
+    white 60deg 90deg,
+    transparent 90deg 120deg,
+    white 120deg 150deg,
+    transparent 150deg 180deg,
+    white 180deg 210deg,
+    transparent 210deg 240deg,
+    white 240deg 270deg,
+    transparent 270deg 300deg,
+    white 300deg 330deg,
+    transparent 330deg 360deg
+  );
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+  animation: flower-bloom-dramatic 4.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+             flower-burst 1.5s ease-out 4.5s forwards;
+}
+
+.flower-daisy .flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle,
+    #FFD700 0%,
+    #FFA500 50%,
+    #FF8C00 100%
+  );
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.flower-lavender .flower-petals {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 40px;
+  background: linear-gradient(to top,
+    #6B46C1 0%,
+    #9333EA 20%,
+    #A855F7 40%,
+    #C084FC 60%,
+    #E9D5FF 100%
+  );
+  border-radius: 40% 40% 45% 45% / 50% 50% 50% 50%;
+  box-shadow: 
+    0 2px 6px rgba(147, 51, 234, 0.3),
+    inset 0 -2px 4px rgba(107, 70, 193, 0.2);
+}
+
+.flower-lavender .flower-petals::before,
+.flower-lavender .flower-petals::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #E9D5FF, #C084FC);
+  border-radius: 50%;
+}
+
+.flower-lavender .flower-petals::before {
+  top: 5px;
+  left: 3px;
+}
+
+.flower-lavender .flower-petals::after {
+  top: 5px;
+  right: 3px;
+}
+
+.flower-poppy .flower-petals {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+}
+
+.flower-poppy .flower-petals::before,
+.flower-poppy .flower-petals::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle at 30% 30%,
+    #FF6347 0%,
+    #FF4500 40%,
+    #DC143C 80%,
+    #8B0000 100%
+  );
+  border-radius: 0 100% 0 100%;
+  filter: drop-shadow(0 2px 4px rgba(220, 20, 60, 0.3));
+}
+
+.flower-poppy .flower-petals::before {
+  transform: rotate(0deg);
+  top: 0;
+  left: 0;
+}
+
+.flower-poppy .flower-petals::after {
+  transform: rotate(90deg);
+  top: 0;
+  right: 0;
+}
+
+.flower-poppy .flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle,
+    #000000 0%,
+    #2F4F4F 100%
+  );
+  border-radius: 50%;
+}
+
+.cherry-petal {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 30%, 
+    #FFE0EC 0%,
+    #FFB7C5 30%,
+    #FF69B4 60%,
+    #FF1493 100%
+  );
+  border-radius: 0 100% 0 100%;
+  animation: petal-3d-fall 15s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  opacity: 0.9;
+  transform-style: preserve-3d;
+  box-shadow: 0 2px 4px rgba(255, 182, 193, 0.3);
+}
+
+.spring-grass {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(to top,
+    #3CB371 0%,
+    #2E8B57 30%,
+    #228B22 60%,
+    transparent 100%
+  );
+  z-index: 2;
+  animation: grass-wave 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Summer Beach Scene Animations */
+@keyframes wave-3d-crash {
+  0% {
+    transform: translate3d(0, 50px, -200px) rotateX(25deg) scaleY(0.3) scaleZ(0.5);
+    opacity: 0.3;
+  }
+  15% {
+    transform: translate3d(0, 35px, -150px) rotateX(20deg) scaleY(0.5) scaleZ(0.6);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translate3d(0, 20px, -100px) rotateX(15deg) scaleY(0.7) scaleZ(0.7);
+    opacity: 0.65;
+  }
+  45% {
+    transform: translate3d(0, 10px, -50px) rotateX(10deg) scaleY(0.9) scaleZ(0.85);
+    opacity: 0.8;
+  }
+  55% {
+    transform: translate3d(0, 5px, 0px) rotateX(5deg) scaleY(1.1) scaleZ(1);
+    opacity: 0.9;
+  }
+  65% {
+    transform: translate3d(0, 0px, 80px) rotateX(-2deg) scaleY(1.4) scaleZ(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, -15px, 160px) rotateX(-15deg) scaleY(1.0) scaleX(1.3) scaleZ(1);
+    opacity: 0.8;
+  }
+  85% {
+    transform: translate3d(0, -25px, 220px) rotateX(-25deg) scaleY(0.6) scaleX(1.6) scaleZ(0.8);
+    opacity: 0.5;
+  }
+  95% {
+    transform: translate3d(0, -35px, 280px) rotateX(-30deg) scaleY(0.3) scaleX(2.0) scaleZ(0.6);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, -40px, 320px) rotateX(-35deg) scaleY(0.1) scaleX(2.5) scaleZ(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes wave-3d-roll {
+  0% {
+    transform: translate3d(-20px, 25px, -80px) rotateX(12deg) rotateY(-5deg) scaleY(0.6);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate3d(-10px, 10px, -40px) rotateX(8deg) rotateY(-2deg) scaleY(0.8);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, 0px, 0px) rotateX(0deg) rotateY(0deg) scaleY(1.2);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translate3d(10px, -8px, 60px) rotateX(-8deg) rotateY(3deg) scaleY(0.9) scaleX(1.1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(20px, -12px, 120px) rotateX(-12deg) rotateY(5deg) scaleY(0.5) scaleX(1.3);
+    opacity: 0.4;
+  }
+}
+
+@keyframes foam-appear {
+  0%, 50% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  60% {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  70% {
+    opacity: 0.8;
+    transform: translateY(0px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  90% {
+    opacity: 0.6;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wave-crash-shore {
+  0%, 60% {
+    transform: translate3d(-50px, 20px, 0) scaleX(0.1) scaleY(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: translate3d(-20px, 10px, 0) scaleX(0.3) scaleY(0.7);
+    opacity: 0.3;
+  }
+  70% {
+    transform: translate3d(0px, 5px, 0) scaleX(0.8) scaleY(0.9);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translate3d(30px, 0px, 0) scaleX(1.5) scaleY(1.0);
+    opacity: 0.8;
+  }
+  85% {
+    transform: translate3d(80px, -5px, 0) scaleX(2.5) scaleY(0.8);
+    opacity: 0.5;
+  }
+  95% {
+    transform: translate3d(150px, -10px, 0) scaleX(3.5) scaleY(0.5);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(200px, -15px, 0) scaleX(4.0) scaleY(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes sun-rays {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes sun-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.6), 0 0 40px rgba(255, 165, 0, 0.4), 0 0 60px rgba(255, 165, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.8), 0 0 60px rgba(255, 165, 0, 0.6), 0 0 90px rgba(255, 165, 0, 0.4);
+  }
+}
+
+/* Simple sun spinning animation removed - keeping just the glow */
+
+@keyframes beach-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes surfboard-sway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes towel-flutter {
+  0%, 100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  25% {
+    transform: rotate(-4deg) scale(1.01);
+  }
+  50% {
+    transform: rotate(-6deg) scale(1);
+  }
+  75% {
+    transform: rotate(-3deg) scale(1.01);
+  }
+}
+
+@keyframes towel-flutter-blue {
+  0%, 100% {
+    transform: rotate(8deg) scale(1);
+  }
+  25% {
+    transform: rotate(9deg) scale(1.01);
+  }
+  50% {
+    transform: rotate(7deg) scale(1);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.01);
+  }
+}
+
+@keyframes sun-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.beach-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.beach-sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    #4a90e2 0%,           /* Ocean blue from top */
+    #5ba0f2 20%,          /* Lighter ocean blue */
+    #87ceeb 35%,          /* Sky blue transition */
+    #4fb3d9 45%,          /* Ocean blue */
+    #2e86ab 50%,          /* Deeper ocean - water ends here */
+    #7dd3c0 55%,          /* Turquoise transition to sand */
+    #f4e4bc 60%,          /* Sand starts */
+    #f0d798 70%,          /* Sandy beige */
+    #e8c87c 80%,          /* Warm sand */
+    #d4b366 100%          /* Deep sand at bottom */
+  );
+  animation: beach-shimmer 8s ease-in-out infinite;
+  background-size: 100% 200%;
+  z-index: 1;
+}
+
+/* Sand is now integrated into main beach-sand gradient */
+
+.wave {
+  position: absolute;
+  bottom: 45%;
+  left: -10%;
+  width: 120%;
+  height: 100px;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 100%,
+    rgba(70, 130, 180, 0.8) 0%,
+    rgba(100, 180, 220, 0.7) 20%,
+    rgba(135, 206, 250, 0.6) 40%,
+    rgba(173, 216, 230, 0.4) 60%,
+    rgba(135, 206, 250, 0.2) 80%,
+    transparent 100%
+  );
+  border-radius: 0;
+  animation: wave-3d-crash 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.wave::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.6) 30%,
+    rgba(255, 255, 255, 0.3) 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation: foam-appear 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: inherit;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Removed curl animation that was causing backwards effect */
+
+.wave:nth-child(1) { 
+  animation-delay: 0s; 
+  animation-duration: 5s;
+  height: 90px;
+  z-index: 14;
+}
+.wave:nth-child(2) { 
+  animation-delay: 1s; 
+  animation-duration: 5.5s;
+  height: 95px;
+  animation-name: wave-3d-roll;
+  z-index: 13;
+}
+.wave:nth-child(3) { 
+  animation-delay: 2s; 
+  animation-duration: 4.8s;
+  height: 85px;
+  z-index: 12;
+}
+.wave:nth-child(4) { 
+  animation-delay: 3s; 
+  animation-duration: 5.2s;
+  height: 92px;
+  animation-name: wave-3d-roll;
+  z-index: 11;
+}
+.wave:nth-child(5) { 
+  animation-delay: 4s; 
+  animation-duration: 4.5s;
+  height: 88px;
+  z-index: 10;
+}
+
+.wave-foam {
+  display: none; /* Temporarily hiding foam to diagnose white line issue */
+}
+
+.wave-foam:nth-child(6) { animation-delay: 0.5s; height: 25px; animation-duration: 3s; }
+.wave-foam:nth-child(7) { animation-delay: 2s; height: 35px; animation-duration: 3.2s; }
+.wave-foam:nth-child(8) { animation-delay: 3.5s; height: 40px; animation-duration: 3.5s; }
+.wave-foam:nth-child(9) { animation-delay: 5s; height: 28px; animation-duration: 2.8s; }
+.wave-foam:nth-child(10) { animation-delay: 6.5s; height: 32px; animation-duration: 3.3s; }
+
+.shore-foam {
+  position: absolute;
+  bottom: 40%;
+  left: -5%;
+  width: 110%;
+  height: 30px;
+  background: radial-gradient(
+    ellipse 200% 100% at 50% 50%,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.6) 20%,
+    rgba(200, 230, 250, 0.4) 40%,
+    rgba(173, 216, 230, 0.2) 60%,
+    transparent 80%
+  );
+  animation: wave-crash-shore 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: left center;
+  z-index: 16;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.shore-foam:nth-child(1) { 
+  animation-delay: 0s; 
+  bottom: 41%; 
+  animation-duration: 5s; 
+  height: 25px;
+}
+.shore-foam:nth-child(2) { 
+  animation-delay: 1s; 
+  bottom: 42%; 
+  animation-duration: 5.5s; 
+  height: 28px;
+  left: -8%;
+}
+.shore-foam:nth-child(3) { 
+  animation-delay: 2s; 
+  bottom: 40.5%; 
+  animation-duration: 4.8s; 
+  height: 22px;
+}
+
+.summer-sun {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, #ffd700 0%, #ffb347 70%, #ff8c00 100%);
+  border-radius: 50%;
+  animation: sun-glow 6s ease-in-out infinite;
+  z-index: 3;
+}
+
+.summer-sun::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 240px;
+  height: 240px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ffb347' opacity='0.7'%3E%3Cpath d='M50 5 L52 15 L50 25 L48 15 Z'/%3E%3Cpath d='M50 75 L52 85 L50 95 L48 85 Z' /%3E%3Cpath d='M5 50 L15 48 L25 50 L15 52 Z'/%3E%3Cpath d='M75 50 L85 48 L95 50 L85 52 Z'/%3E%3Cpath d='M18 18 L25 21 L21 28 L14 25 Z'/%3E%3Cpath d='M82 18 L89 21 L85 28 L78 25 Z'/%3E%3Cpath d='M18 82 L25 79 L29 86 L22 89 Z'/%3E%3Cpath d='M82 82 L89 79 L93 86 L86 89 Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  animation: sun-rays 15s linear infinite;
+}
+
+.beach-sun {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.beach-towel-red {
+  position: absolute;
+  bottom: 8%;
+  left: 42%;
+  z-index: 3;
+  transform-origin: center center;
+  animation: towel-flutter 8s ease-in-out infinite;
+}
+
+.beach-towel-blue {
+  position: absolute;
+  bottom: 10%;
+  left: 58%;
+  z-index: 2;
+  transform-origin: center center;
+  animation: towel-flutter-blue 9s ease-in-out infinite;
+}
+
+.surfboard {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  z-index: 4;
+  transform-origin: bottom center;
+  animation: surfboard-sway 4s ease-in-out infinite;
+}
+
+/* Sky gradient now integrated into beach-sand for seamless transition */
+.beach-sky {
+  display: none; /* Integrated into beach-sand gradient */
+}
+
+/* Beach decorations animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+@keyframes sway-left-right {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bob-in-waves {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  33% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+  66% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+@keyframes swim-left-right {
+  0%, 100% {
+    transform: translateX(0px) scaleX(1);
+  }
+  50% {
+    transform: translateX(25px) scaleX(-1);
+  }
+}
+
+@keyframes swim-up-down {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes swim-circle {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(12px, -8px) rotate(90deg);
+  }
+  50% {
+    transform: translate(0px, -15px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-12px, -8px) rotate(270deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(360deg);
+  }
+}
+
+@keyframes swim-gentle-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-6px) translateX(4px) rotate(3deg);
+  }
+  66% {
+    transform: translateY(-3px) translateX(-2px) rotate(-2deg);
+  }
+}
+
+.beach-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.beach-umbrella {
+  bottom: 60%;
+  left: 15%;
+  font-size: 3rem;
+  animation: sway-left-right 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.beach-chair {
+  bottom: 42%;
+  left: 25%;
+  font-size: 2rem;
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.beach-ball {
+  bottom: 38%;
+  right: 30%;
+  font-size: 1.8rem;
+  animation: bob-in-waves 3s ease-in-out infinite;
+}
+
+.seashells {
+  bottom: 25%;
+  left: 40%;
+  font-size: 1.5rem;
+  animation: float-gentle 8s ease-in-out infinite;
+}
+
+.starfish {
+  bottom: 30%;
+  right: 15%;
+  font-size: 2rem;
+  animation: float-gentle 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.beach-sandcastle {
+  bottom: 50%;
+  left: 60%;
+  font-size: 2.5rem;
+  animation: sway-left-right 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.beach-crab {
+  bottom: 28%;
+  left: 75%;
+  font-size: 1.5rem;
+  animation: bob-in-waves 2.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.beach-fish {
+  position: absolute;
+  z-index: 20;
+  font-size: 2.5rem;
+  color: #0088ff;
+  text-shadow: 0 0 10px rgba(0, 136, 255, 0.5);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.beach-fish-1 {
+  bottom: 75%;
+  left: 15%;
+  animation: swim-left-right 6s ease-in-out infinite;
+}
+
+.beach-fish-2 {
+  bottom: 80%;
+  right: 25%;
+  animation: swim-up-down 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.beach-fish-3 {
+  bottom: 85%;
+  left: 40%;
+  animation: swim-circle 8s linear infinite;
+  animation-delay: 2s;
+}
+
+.beach-fish-4 {
+  bottom: 70%;
+  right: 45%;
+  animation: swim-gentle-float 5s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+.beach-cocktail {
+  bottom: 40%;
+  right: 45%;
+  font-size: 2rem;
+  animation: float-gentle 4s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+.beach-surfboard {
+  bottom: 50%;
+  right: 5%;
+  font-size: 3.5rem;
+  animation: sway-left-right 6s ease-in-out infinite;
+  animation-delay: 2s;
+  transform-origin: bottom center;
+}
